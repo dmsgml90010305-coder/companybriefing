@@ -1,0 +1,78 @@
+{
+  "documents": [
+    {
+      "source_type": "SEC",
+      "payload": {
+        "establishment": {
+          "date": "1967-11-10"
+        },
+        "representative": {
+          "name": "Gary E. Dickerson",
+          "title": "CEO"
+        },
+        "employees": {
+          "count": 35700,
+          "basis": "consolidated_total",
+          "as_of": "2024-06-30"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 27180000000,
+            "operating_income": 7870000000,
+            "net_income": 7180000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 26520000000,
+            "operating_income": 7660000000,
+            "net_income": 6860000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 25790000000,
+            "operating_income": 6870000000,
+            "net_income": 6530000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 23060000000,
+            "operating_income": 6880000000,
+            "net_income": 5890000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "Semiconductor Systems",
+            "revenue_pct": 74.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Applied Global Services",
+            "revenue_pct": 22.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Display",
+            "revenue_pct": 4.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 147600000000,
+          "method": "yahoo",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

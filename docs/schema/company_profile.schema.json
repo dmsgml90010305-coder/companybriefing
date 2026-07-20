@@ -1,0 +1,744 @@
+{
+  "$defs": {
+    "Basis": {
+      "description": "재무/직원/제품 수치의 산정 기준. 연결 우선, 혼용 금지 (ADR-004).",
+      "enum": [
+        "consolidated",
+        "separate",
+        "consolidated_total",
+        "consolidated_sum"
+      ],
+      "title": "Basis",
+      "type": "string"
+    },
+    "FiscalYear": {
+      "description": "연도별 연결 재무. 최근 4개년, basis=consolidated 로 일관.",
+      "properties": {
+        "fiscal_year": {
+          "title": "Fiscal Year",
+          "type": "integer"
+        },
+        "revenue": {
+          "$ref": "#/$defs/Sourced_float_"
+        },
+        "operating_income": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "operating_margin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "net_income": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "basis": {
+          "$ref": "#/$defs/Basis",
+          "default": "consolidated"
+        }
+      },
+      "required": [
+        "fiscal_year",
+        "revenue",
+        "currency",
+        "unit"
+      ],
+      "title": "FiscalYear",
+      "type": "object"
+    },
+    "Identity": {
+      "description": "회사 식별 정보. 국가·등록식별자 포함.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "name_local": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name Local"
+        },
+        "name_en": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name En"
+        },
+        "country": {
+          "enum": [
+            "KR",
+            "US",
+            "JP",
+            "TW",
+            "CN"
+          ],
+          "title": "Country",
+          "type": "string"
+        },
+        "ticker": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ticker"
+        },
+        "exchange": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exchange"
+        },
+        "registry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Registry Id"
+        },
+        "industry": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Industry"
+        }
+      },
+      "required": [
+        "name",
+        "country"
+      ],
+      "title": "Identity",
+      "type": "object"
+    },
+    "MarketCap": {
+      "description": "시가총액. 우선순위: naver(한국) > yahoo(전 시장) 인용(소스 표기).\n\n발행주식수×종가 직접계산은 하지 않는다(액면분할·증자 시 오차). 값은 소스가 산출한 값을 인용한다.",
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/Sourced_float_"
+        },
+        "method": {
+          "enum": [
+            "yahoo",
+            "naver"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "unit": {
+          "$ref": "#/$defs/Unit"
+        },
+        "price": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "value",
+        "method",
+        "currency",
+        "unit"
+      ],
+      "title": "MarketCap",
+      "type": "object"
+    },
+    "Segment": {
+      "description": "주요 사업 부문. revenue_pct < 1% 는 검증 단계에서 '기타'로 합산.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Sourced_str_"
+        },
+        "revenue": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Sourced_float_"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "revenue_pct": {
+          "$ref": "#/$defs/Sourced_float_"
+        }
+      },
+      "required": [
+        "name",
+        "revenue_pct"
+      ],
+      "title": "Segment",
+      "type": "object"
+    },
+    "Shareholder": {
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Sourced_str_"
+        },
+        "stake_pct": {
+          "$ref": "#/$defs/Sourced_float_"
+        }
+      },
+      "required": [
+        "name",
+        "stake_pct"
+      ],
+      "title": "Shareholder",
+      "type": "object"
+    },
+    "SourceRef": {
+      "description": "공시 문서 출처 참조.",
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "retrieved_at": {
+          "format": "date-time",
+          "title": "Retrieved At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "source_type",
+        "retrieved_at"
+      ],
+      "title": "SourceRef",
+      "type": "object"
+    },
+    "SourceType": {
+      "description": "공시 소스 종류. 충돌 시 아래 SOURCE_PRIORITY 순으로 최상위 1개만 채택 (ADR-005).",
+      "enum": [
+        "DART",
+        "SEC",
+        "EDINET",
+        "MOPS",
+        "AnnualReport",
+        "IR",
+        "ESG",
+        "Yahoo",
+        "Naver",
+        "Other"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "Sourced_date_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "disclosed": {
+          "default": true,
+          "title": "Disclosed",
+          "type": "boolean"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Basis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "computed": {
+          "default": false,
+          "title": "Computed",
+          "type": "boolean"
+        }
+      },
+      "title": "Sourced[date]",
+      "type": "object"
+    },
+    "Sourced_float_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "disclosed": {
+          "default": true,
+          "title": "Disclosed",
+          "type": "boolean"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Basis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "computed": {
+          "default": false,
+          "title": "Computed",
+          "type": "boolean"
+        }
+      },
+      "title": "Sourced[float]",
+      "type": "object"
+    },
+    "Sourced_int_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "disclosed": {
+          "default": true,
+          "title": "Disclosed",
+          "type": "boolean"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Basis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "computed": {
+          "default": false,
+          "title": "Computed",
+          "type": "boolean"
+        }
+      },
+      "title": "Sourced[int]",
+      "type": "object"
+    },
+    "Sourced_str_": {
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "disclosed": {
+          "default": true,
+          "title": "Disclosed",
+          "type": "boolean"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "as_of": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Basis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "computed": {
+          "default": false,
+          "title": "Computed",
+          "type": "boolean"
+        }
+      },
+      "title": "Sourced[str]",
+      "type": "object"
+    },
+    "Unit": {
+      "enum": [
+        "억원",
+        "억달러",
+        "억엔",
+        "억TWD",
+        "명",
+        "%"
+      ],
+      "title": "Unit",
+      "type": "string"
+    },
+    "ValidationIssue": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "field",
+        "message"
+      ],
+      "title": "ValidationIssue",
+      "type": "object"
+    },
+    "ValidationReport": {
+      "properties": {
+        "passed": {
+          "default": true,
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "consolidation_basis": {
+          "$ref": "#/$defs/Basis",
+          "default": "consolidated"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/ValidationIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "inference_rate": {
+          "default": 0.0,
+          "title": "Inference Rate",
+          "type": "number"
+        }
+      },
+      "title": "ValidationReport",
+      "type": "object"
+    }
+  },
+  "description": "aggregate root — 파이프라인 전 구간에서 이 모델을 주고받는다.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "identity": {
+      "$ref": "#/$defs/Identity"
+    },
+    "headquarters": {
+      "$ref": "#/$defs/Sourced_str_"
+    },
+    "establishment": {
+      "$ref": "#/$defs/Sourced_date_"
+    },
+    "representative": {
+      "$ref": "#/$defs/Sourced_str_"
+    },
+    "ownership": {
+      "items": {
+        "$ref": "#/$defs/Shareholder"
+      },
+      "title": "Ownership",
+      "type": "array"
+    },
+    "ownership_as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ownership As Of"
+    },
+    "market_cap": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MarketCap"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "business": {
+      "items": {
+        "$ref": "#/$defs/Segment"
+      },
+      "title": "Business",
+      "type": "array"
+    },
+    "business_basis": {
+      "anyOf": [
+        {
+          "enum": [
+            "product",
+            "product_revenue",
+            "segment"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Business Basis"
+    },
+    "employees": {
+      "$ref": "#/$defs/Sourced_int_"
+    },
+    "financials": {
+      "items": {
+        "$ref": "#/$defs/FiscalYear"
+      },
+      "title": "Financials",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceRef"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "validation": {
+      "$ref": "#/$defs/ValidationReport"
+    }
+  },
+  "required": [
+    "identity"
+  ],
+  "title": "CompanyProfile",
+  "type": "object"
+}

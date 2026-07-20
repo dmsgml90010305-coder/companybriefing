@@ -1,0 +1,83 @@
+{
+  "documents": [
+    {
+      "source_type": "MOPS",
+      "payload": {
+        "establishment": {
+          "date": "1987-02-21"
+        },
+        "representative": {
+          "name": "魏哲家",
+          "title": "董事長"
+        },
+        "employees": {
+          "count": 76000,
+          "basis": "consolidated_total",
+          "as_of": "2024-12-31"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 2894300000000,
+            "operating_income": 1321300000000,
+            "net_income": 1173300000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 2161699999999,
+            "operating_income": 921300000000,
+            "net_income": 838500000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 2263900000000,
+            "operating_income": 1121200000000,
+            "net_income": 1016500000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 1587400000000,
+            "operating_income": 649900000000,
+            "net_income": 596500000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "High Performance Computing",
+            "revenue_pct": 51.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Smartphone",
+            "revenue_pct": 35.0,
+            "basis": "segment"
+          },
+          {
+            "name": "IoT",
+            "revenue_pct": 9.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Automotive",
+            "revenue_pct": 5.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 25930000000000,
+          "method": "yahoo",
+          "currency": "TWD"
+        }
+      }
+    }
+  ]
+}

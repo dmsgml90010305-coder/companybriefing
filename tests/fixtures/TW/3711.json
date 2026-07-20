@@ -1,0 +1,78 @@
+{
+  "documents": [
+    {
+      "source_type": "MOPS",
+      "payload": {
+        "establishment": {
+          "date": "1984-03-23"
+        },
+        "representative": {
+          "name": "吳田玉",
+          "title": "董事長"
+        },
+        "employees": {
+          "count": 94000,
+          "basis": "consolidated_total",
+          "as_of": "2024-12-31"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 595600000000,
+            "operating_income": 46200000000,
+            "net_income": 35100000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 581400000000,
+            "operating_income": 44800000000,
+            "net_income": 30400000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 670900000000,
+            "operating_income": 75300000000,
+            "net_income": 59100000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 570000000000,
+            "operating_income": 58900000000,
+            "net_income": 44900000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "封裝(ATM)",
+            "revenue_pct": 55.0,
+            "basis": "segment"
+          },
+          {
+            "name": "電子代工(EMS)",
+            "revenue_pct": 43.0,
+            "basis": "segment"
+          },
+          {
+            "name": "其他",
+            "revenue_pct": 2.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 651000000000,
+          "method": "yahoo",
+          "currency": "TWD"
+        }
+      }
+    }
+  ]
+}

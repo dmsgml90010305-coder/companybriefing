@@ -1,0 +1,89 @@
+{
+  "documents": [
+    {
+      "source_type": "DART",
+      "payload": {
+        "establishment": {
+          "date": "1949-10-15"
+        },
+        "representative": {
+          "name": "곽노정",
+          "title": "대표이사 사장"
+        },
+        "ownership": [
+          {
+            "name": "SK스퀘어",
+            "stake_pct": 20.07
+          },
+          {
+            "name": "국민연금공단",
+            "stake_pct": 8.1
+          }
+        ],
+        "ownership_as_of": "2024-12-31",
+        "employees": {
+          "count": 31944,
+          "basis": "consolidated_total",
+          "as_of": "2024-12-31"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 66190000000000,
+            "operating_income": 23470000000000,
+            "net_income": 19800000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 32770000000000,
+            "operating_income": -7730000000000,
+            "net_income": -9140000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 44620000000000,
+            "operating_income": 6810000000000,
+            "net_income": 2440000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 42990000000000,
+            "operating_income": 12410000000000,
+            "net_income": 9620000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "DRAM",
+            "revenue_pct": 61.0,
+            "basis": "product"
+          },
+          {
+            "name": "NAND Flash",
+            "revenue_pct": 35.0,
+            "basis": "product"
+          },
+          {
+            "name": "기타",
+            "revenue_pct": 4.0,
+            "basis": "product"
+          }
+        ],
+        "business_basis": "product",
+        "market_cap": {
+          "value": 140000000000000,
+          "method": "naver",
+          "currency": "KRW"
+        }
+      }
+    }
+  ]
+}

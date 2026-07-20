@@ -1,0 +1,73 @@
+{
+  "documents": [
+    {
+      "source_type": "SEC",
+      "payload": {
+        "establishment": {
+          "date": "1980-01-01"
+        },
+        "representative": {
+          "name": "Timothy M. Archer",
+          "title": "CEO"
+        },
+        "employees": {
+          "count": 17200,
+          "basis": "consolidated_total",
+          "as_of": "2024-06-30"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 14900000000,
+            "operating_income": 4300000000,
+            "net_income": 3830000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 17430000000,
+            "operating_income": 5100000000,
+            "net_income": 4510000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 17230000000,
+            "operating_income": 5240000000,
+            "net_income": 4610000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 14630000000,
+            "operating_income": 4290000000,
+            "net_income": 3910000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "Systems",
+            "revenue_pct": 61.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Customer Support & Other",
+            "revenue_pct": 39.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 100620000000,
+          "method": "yahoo",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

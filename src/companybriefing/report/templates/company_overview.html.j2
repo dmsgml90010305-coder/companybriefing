@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ view.name }} 槪要</title>
+<style>
+  body { font-family: "Malgun Gothic", "Noto Sans KR", sans-serif; margin: 0; padding: 2rem;
+         color: #1a1a1a; background: #f4f5f7; }
+  .sheet { max-width: 760px; margin: 0 auto; background: #fff; padding: 2rem 2.4rem;
+           border: 1px solid #d5d8de; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .head { display: flex; justify-content: space-between; align-items: baseline;
+          border-bottom: 3px solid #1428a0; padding-bottom: .5rem; margin-bottom: 1.1rem; }
+  .head h1 { font-size: 1.4rem; margin: 0; }
+  .head .ts { font-size: .78rem; color: #666; }
+  .row { display: flex; margin: .5rem 0; line-height: 1.5; }
+  .label { flex: 0 0 6.2rem; font-weight: 700; color: #1428a0; white-space: nowrap; }
+  .label .box { margin-right: .25rem; }
+  .val { flex: 1; }
+  .val .sub { display: block; color: #333; font-size: .9rem; margin-top: .15rem; }
+  .val .note { display: block; color: #666; font-size: .82rem; margin-top: .12rem; }
+  .undisclosed { color: #b00020; }
+  .ss { color: #1428a0; font-weight: 600; }
+  table.fin { width: 100%; border-collapse: collapse; margin-top: .4rem; font-size: .9rem; }
+  table.fin th, table.fin td { border: 1px solid #cfd3da; padding: .4rem .5rem; text-align: right; }
+  table.fin th.rowh, table.fin td.rowh { text-align: center; background: #f2f4fb;
+           font-weight: 600; white-space: nowrap; }
+  table.fin caption { text-align: left; font-weight: 700; color: #1428a0; margin-bottom: .1rem; }
+  table.fin .unit { text-align: right; color: #666; font-size: .8rem; font-weight: 400; }
+  .src { border-bottom: 1px dotted #9aa3b5; cursor: help; text-decoration: none; color: inherit; }
+  a.src { color: #1428a0; }
+  a.src .src-ico { font-size: .7em; margin-left: .1em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="head">
+    <h1>{{ view.name }} <span style="font-weight:400">槪要</span></h1>
+    <span class="ts">최종 업데이트 : {{ view.updated_at }}</span>
+  </div>
+
+  {% macro u(v) %}{% if v == '미공시' %}<span class="undisclosed">미공시</span>{% else %}{{ v }}{% endif %}{% endmacro %}
+
+  {% macro tip(src) %}{% if src %}{{ src.label }}{% if src.as_of %} · 기준일 {{ src.as_of }}{% endif %}{% endif %}{% endmacro %}
+
+  {% macro src(text, s) %}{% if s and s.url %}<a class="src" href="{{ s.url }}" target="_blank" rel="noopener noreferrer" title="출처 : {{ tip(s) }}">{{ text }}<span class="src-ico">↗</span></a>{% elif s %}<span class="src" title="출처 : {{ tip(s) }}">{{ text }}</span>{% else %}{{ text }}{% endif %}{% endmacro %}
+
+  <div class="row"><div class="label"><span class="box">□</span>설 립</div>
+    <div class="val">{% if view.establishment == '미공시' %}<span class="undisclosed">미공시</span>{% else %}{{ src(view.establishment, view.establishment_src) }}{% endif %}{% if view.headquarters %} (본사 : {{ src(view.headquarters, view.headquarters_src) }}){% endif %}</div></div>
+
+  <div class="row"><div class="label"><span class="box">□</span>대 표</div>
+    <div class="val">{% if view.representative == '미공시' %}<span class="undisclosed">미공시</span>{% else %}{{ src(view.representative, view.representative_src) }}{% endif %}</div></div>
+
+  <div class="row"><div class="label"><span class="box">□</span>지분구조</div>
+    <div class="val">{% if view.ownership_rows %}{% for sh in view.ownership_rows %}{{ src(sh.name ~ ' ' ~ sh.pct, sh.src) }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}<span class="undisclosed">미공시</span>{% endif %}
+      {% if view.samsung_note %}<span class="note ss">* {{ view.samsung_note }}</span>{% endif %}</div></div>
+
+  <div class="row"><div class="label"><span class="box">□</span>시가총액</div>
+    <div class="val">{% if view.market_cap == '미공시' %}<span class="undisclosed">미공시</span>{% else %}{{ src(view.market_cap, view.market_cap_src) }}{% endif %}{% if view.price %} (주가 : {{ src(view.price, view.price_src) }}{% if view.price_date %}({{ view.price_date }}){% endif %}){% endif %}
+      {% if view.market_cap_note %}<span class="note">* 시가총액 {{ view.market_cap_note }}</span>{% endif %}</div></div>
+
+  <div class="row"><div class="label"><span class="box">□</span>주요사업</div>
+    <div class="val">{{ u(view.industry) }}
+      <span class="sub">- 사업부문 : {% if view.segment_rows %}{% for seg in view.segment_rows %}{{ src(seg.name, seg.src) }}{% if not loop.last %} / {% endif %}{% endfor %}{% else %}<span class="undisclosed">미공시</span>{% endif %}</span>
+      <span class="note">* {{ view.listing }}</span></div></div>
+
+  <div class="row"><div class="label"><span class="box">□</span>직 원 수</div>
+    <div class="val">{% if view.employees == '미공시' %}<span class="undisclosed">미공시</span>{% else %}{{ src(view.employees, view.employees_src) }}{% endif %}</div></div>
+
+  <div class="row"><div class="label"><span class="box">□</span>경영현황</div>
+    <div class="val">
+      <table class="fin">
+        <caption>연결 기준 <span class="unit">({{ view.fin_unit }})</span></caption>
+        {% if view.fin_years %}
+        <tr><th class="rowh"></th>{% for y in view.fin_years %}<th>{{ y }}</th>{% endfor %}</tr>
+        {% for r in view.fin_rows %}
+        <tr><td class="rowh">{{ r.label }}</td>{% for c in r.cells %}<td>{{ src(c.text, c.src) }}</td>{% endfor %}</tr>
+        {% endfor %}
+        {% else %}
+        <tr><td class="undisclosed">미공시</td></tr>
+        {% endif %}
+      </table>
+      {% if narration.comment %}<span class="note">* {{ narration.comment }}</span>{% endif %}
+    </div></div>
+</div>
+</body>
+</html>

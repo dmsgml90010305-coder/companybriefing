@@ -1,0 +1,78 @@
+{
+  "documents": [
+    {
+      "source_type": "EDINET",
+      "payload": {
+        "establishment": {
+          "date": "1954-12-01"
+        },
+        "representative": {
+          "name": "ダグラス・ラフィーバー",
+          "title": "代表取締役"
+        },
+        "employees": {
+          "count": 7600,
+          "basis": "consolidated_total",
+          "as_of": "2024-03-31"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 486500000000,
+            "operating_income": 93800000000,
+            "net_income": 70200000000,
+            "currency": "JPY",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 560200000000,
+            "operating_income": 155900000000,
+            "net_income": 116500000000,
+            "currency": "JPY",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 416900000000,
+            "operating_income": 109800000000,
+            "net_income": 82100000000,
+            "currency": "JPY",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 312700000000,
+            "operating_income": 71400000000,
+            "net_income": 53600000000,
+            "currency": "JPY",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "半導体・部品テストシステム",
+            "revenue_pct": 68.0,
+            "basis": "segment"
+          },
+          {
+            "name": "メカトロニクス",
+            "revenue_pct": 14.0,
+            "basis": "segment"
+          },
+          {
+            "name": "サービス・その他",
+            "revenue_pct": 18.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 5066000000000,
+          "method": "yahoo",
+          "currency": "JPY"
+        }
+      }
+    }
+  ]
+}

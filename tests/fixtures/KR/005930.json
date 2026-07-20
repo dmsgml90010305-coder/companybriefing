@@ -1,0 +1,98 @@
+{
+  "documents": [
+    {
+      "source_type": "DART",
+      "payload": {
+        "establishment": {
+          "date": "1969-01-13"
+        },
+        "representative": {
+          "name": "한종희, 경계현",
+          "title": "대표이사"
+        },
+        "ownership": [
+          {
+            "name": "이재용",
+            "stake_pct": 1.63
+          },
+          {
+            "name": "국민연금공단",
+            "stake_pct": 7.77
+          },
+          {
+            "name": "삼성생명보험",
+            "stake_pct": 8.51
+          }
+        ],
+        "ownership_as_of": "2024-12-31",
+        "employees": {
+          "count": 124804,
+          "basis": "consolidated_total",
+          "as_of": "2024-12-31"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 300870000000000,
+            "operating_income": 32729999999999,
+            "net_income": 34450000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 258940000000000,
+            "operating_income": 6570000000000,
+            "net_income": 15490000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 302230000000000,
+            "operating_income": 43380000000000,
+            "net_income": 55650000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 279600000000000,
+            "operating_income": 51630000000000,
+            "net_income": 39900000000000,
+            "currency": "KRW",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "DS(반도체)",
+            "revenue_pct": 38.5,
+            "basis": "segment"
+          },
+          {
+            "name": "DX(디바이스경험)",
+            "revenue_pct": 55.2,
+            "basis": "segment"
+          },
+          {
+            "name": "SDC(디스플레이)",
+            "revenue_pct": 5.8,
+            "basis": "segment"
+          },
+          {
+            "name": "하만",
+            "revenue_pct": 0.5,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 470000000000000,
+          "method": "naver",
+          "currency": "KRW"
+        }
+      }
+    }
+  ]
+}

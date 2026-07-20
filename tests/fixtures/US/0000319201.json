@@ -1,0 +1,78 @@
+{
+  "documents": [
+    {
+      "source_type": "SEC",
+      "payload": {
+        "establishment": {
+          "date": "1975-04-01"
+        },
+        "representative": {
+          "name": "Richard P. Wallace",
+          "title": "CEO"
+        },
+        "employees": {
+          "count": 15000,
+          "basis": "consolidated_total",
+          "as_of": "2024-06-30"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 9810000000,
+            "operating_income": 3320000000,
+            "net_income": 2760000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 10500000000,
+            "operating_income": 3720000000,
+            "net_income": 3390000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 9210000000,
+            "operating_income": 3320000000,
+            "net_income": 3320000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 6920000000,
+            "operating_income": 2240000000,
+            "net_income": 2080000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "Semiconductor Process Control",
+            "revenue_pct": 85.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Specialty Semiconductor",
+            "revenue_pct": 9.0,
+            "basis": "segment"
+          },
+          {
+            "name": "PCB & Display",
+            "revenue_pct": 6.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 96480000000,
+          "method": "yahoo",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

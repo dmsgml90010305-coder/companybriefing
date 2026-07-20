@@ -1,0 +1,83 @@
+{
+  "documents": [
+    {
+      "source_type": "SEC",
+      "payload": {
+        "establishment": {
+          "date": "1960-01-01"
+        },
+        "representative": {
+          "name": "Gregory S. Smith",
+          "title": "CEO"
+        },
+        "employees": {
+          "count": 6100,
+          "basis": "consolidated_total",
+          "as_of": "2024-06-30"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 2820000000,
+            "operating_income": 560000000,
+            "net_income": 530000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 2680000000,
+            "operating_income": 520000000,
+            "net_income": 450000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 3160000000,
+            "operating_income": 790000000,
+            "net_income": 710000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 3700000000,
+            "operating_income": 1130000000,
+            "net_income": 1010000000,
+            "currency": "USD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "Semiconductor Test",
+            "revenue_pct": 72.0,
+            "basis": "segment"
+          },
+          {
+            "name": "System Test",
+            "revenue_pct": 12.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Robotics",
+            "revenue_pct": 13.0,
+            "basis": "segment"
+          },
+          {
+            "name": "Wireless Test",
+            "revenue_pct": 3.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 17930000000,
+          "method": "yahoo",
+          "currency": "USD"
+        }
+      }
+    }
+  ]
+}

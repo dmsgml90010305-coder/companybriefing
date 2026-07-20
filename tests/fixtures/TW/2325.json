@@ -1,0 +1,73 @@
+{
+  "documents": [
+    {
+      "source_type": "MOPS",
+      "payload": {
+        "establishment": {
+          "date": "1984-05-17"
+        },
+        "representative": {
+          "name": "蔡祺文",
+          "title": "董事長"
+        },
+        "employees": {
+          "count": 24000,
+          "basis": "consolidated_total",
+          "as_of": "2024-12-31"
+        },
+        "financials": [
+          {
+            "fiscal_year": 2024,
+            "revenue": 102400000000,
+            "operating_income": 12800000000,
+            "net_income": 10200000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2023,
+            "revenue": 98700000000,
+            "operating_income": 11500000000,
+            "net_income": 9100000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2022,
+            "revenue": 115200000000,
+            "operating_income": 18900000000,
+            "net_income": 15300000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          },
+          {
+            "fiscal_year": 2021,
+            "revenue": 101300000000,
+            "operating_income": 14200000000,
+            "net_income": 11600000000,
+            "currency": "TWD",
+            "basis": "consolidated"
+          }
+        ],
+        "business": [
+          {
+            "name": "封裝",
+            "revenue_pct": 62.0,
+            "basis": "segment"
+          },
+          {
+            "name": "測試",
+            "revenue_pct": 38.0,
+            "basis": "segment"
+          }
+        ],
+        "business_basis": "segment",
+        "market_cap": {
+          "value": 193440000000,
+          "method": "yahoo",
+          "currency": "TWD"
+        }
+      }
+    }
+  ]
+}
